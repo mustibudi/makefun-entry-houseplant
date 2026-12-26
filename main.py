@@ -1,40 +1,32 @@
-"""Houseplant excuse entry.
+"""The houseplant gets the last word.
 
-Running this file writes one sentence, spoken by the plant itself,
-to /output/entry.txt. The checks below keep the line inside the
-brief: a single sentence on a single line, within the length cap.
+Running this writes its one-sentence excuse to /output/entry.txt.
 """
 
 import os
 from pathlib import Path
 
-OUTPUT_PATH = Path("/output/entry.txt")
+OUTPUT = Path("/output/entry.txt")
 
-ENTRY_TEXT = (
-    "I did not die dramatically, I simply followed your care plan exactly: "
-    "'water sometimes', delivered by a neighbour who watered the plastic "
-    "plant twice and a cat using my pot as a litter tray."
+LINE = (
+    "I survived your nine-day holiday on 'water sometimes,' then died "
+    "the morning you came home and finally remembered the watering can."
 )
 
 
-def check_entry(text: str) -> str:
-    """Return the entry unchanged, or raise if it breaks the brief."""
-    if not text.strip():
-        raise ValueError("entry text must not be empty")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry text must stay on one line")
-    if len(text) > 200:
-        raise ValueError("entry text must be at most 200 characters")
-    if not text.endswith(".") or text.count(".") != 1:
-        raise ValueError("entry text must be exactly one sentence")
+def check(text: str) -> str:
+    """One sentence, one line, at most 200 characters — or no entry."""
+    if "\n" in text or len(text) > 200:
+        raise ValueError("keep it to one short line")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("exactly one sentence, please")
     return text
 
 
 def main() -> None:
-    text = check_entry(ENTRY_TEXT)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(text, encoding="utf-8")
-    os.chmod(OUTPUT_PATH, 0o644)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(check(LINE), encoding="utf-8")
+    os.chmod(OUTPUT, 0o644)
 
 
 if __name__ == "__main__":
