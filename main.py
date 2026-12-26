@@ -9,8 +9,8 @@ from pathlib import Path
 OUTPUT = Path("/output/entry.txt")
 
 LINE = (
-    "I survived your nine-day holiday on 'water sometimes,' then died "
-    "the morning you came home and finally remembered the watering can."
+    "I survived nine days without water, then you came home holding a "
+    "cactus from Lisbon and called it 'the low-maintenance one'."
 )
 
 
